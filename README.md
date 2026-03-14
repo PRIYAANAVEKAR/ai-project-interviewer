@@ -1,76 +1,206 @@
-# AI Project Interviewer 
+## 🔌 API Endpoints
 
-## Overview
+**Base URL:**
+`http://localhost:5000`
 
-AI Project Interviewer is a smart system that listens to a student's project presentation, analyzes screen content and speech, and automatically generates technical interview questions.
+### 1️⃣ Ingest Audio
 
-The system simulates a real technical interview by evaluating the presenter’s understanding of their project.
+`POST /api/ingest/audio`
 
-## Problem Statement
+Accepts:
 
-Students often present projects but are not evaluated on their deeper understanding. This system solves that by acting as an AI interviewer.
+```
+{
+  "transcript": "string"
+}
+```
 
-## Features
+or
 
-* OCR-based slide analysis
-* Speech-to-text transcription
-* Adaptive interview question generation
-* Follow-up questions
-* Real-time evaluation and scoring
+```
+{
+  "audioBase64": "base64-encoded-audio"
+}
+```
 
-## System Workflow
+Note: STT is not configured in demo mode.
 
-1. Student starts project presentation.
-2. Screen content is captured and analyzed using OCR.
-3. Speech is converted to text using speech-to-text.
-4. AI analyzes the project context.
-5. System generates technical interview questions.
-6. Student answers questions.
-7. AI evaluates responses and produces a score.
+---
 
-## Tech Stack
+### 2️⃣ Ingest Screen Data
 
-Frontend:
+`POST /api/ingest/screen`
 
-* HTML
-* CSS
-* JavaScript
+Accepts:
 
-Backend:
+```
+{
+  "ocrText": "string"
+}
+```
 
-* Python
-* FastAPI
+or
 
-AI Components:
+```
+{
+  "imageBase64": "base64-encoded-image"
+}
+```
 
-* OCR (Tesseract)
-* Speech-to-text
-* AI question generation
+Note: OCR is not configured in demo mode.
 
-## Project Structure
+---
 
-ai-project-interviewer
-│
-├── backend
-│   ├── main.py
-│   ├── question_generator.py
-│   ├── evaluator.py
-│
-├── frontend
-│   ├── index.html
-│   ├── app.js
-│   └── styles.css
+### 3️⃣ Generate AI Questions
 
-## Evaluation Metrics
+`POST /api/ai/questions`
 
-The system scores students based on:
+Input:
+
+```
+{
+  "screenText": "string",
+  "speechText": "string",
+  "notes": "string"
+}
+```
+
+---
+
+### 4️⃣ Score Student Responses
+
+`POST /api/score`
+
+Input:
+
+```
+{
+  "screenText": "string",
+  "speechText": "string",
+  "notes": "string",
+  "responses": []
+}
+```
+
+---
+
+### 5️⃣ Run Full AI Pipeline
+
+`POST /api/pipeline`
+
+Input:
+
+```
+{
+  "ocrText": "string",
+  "transcript": "string",
+  "uiNotes": "string",
+  "codeNotes": "string",
+  "diagramNotes": "string",
+  "responses": []
+}
+```
+
+This endpoint performs:
+
+* OCR processing (demo input)
+* Speech analysis
+* Question generation
+* Interview scoring
+
+---
+
+### 6️⃣ Fetch Interview Session
+
+`GET /api/session/:id`
+
+Returns stored interview session data.
+
+---
+
+# 🧰 Tech Stack
+
+## Frontend
+
+* React + Vite
+* Custom CSS UI
+* Demo-friendly UX for hackathon presentations
+
+## Backend
+
+* Node.js
+* Express.js
+* In-memory session storage
+* RESTful JSON APIs
+
+## AI Logic (Hackathon-Ready Heuristic Layer)
+
+* Keyword-based question generation
+* Scoring logic for evaluation categories
+* Follow-up question logic based on response depth
+
+---
+
+# 🚀 Getting Started
+
+## Backend Setup
+
+Run the following commands:
+
+```bash
+cd backend
+node server.js
+```
+
+Server will start at:
+
+```
+http://localhost:5000
+```
+
+---
+
+## Frontend Setup
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend will run at:
+
+```
+http://localhost:5173
+```
+
+---
+
+# 📊 Evaluation Categories
+
+The system evaluates project presentations based on:
 
 * Technical Depth
 * Clarity of Explanation
 * Originality
 * Implementation Understanding
 
-## Example Output
+Each category receives a score and feedback.
 
-Technical Depth: 8/10
-Clarity: 7/10
+---
+
+# 🎯 Hackathon Demo Flow
+
+1. Student presents project.
+2. System ingests OCR text and speech transcript.
+3. AI generates technical interview questions.
+4. Student responds.
+5. System evaluates answers and generates a score.
+
+---
+
+# 👩‍💻 Author
+
+**Priya Anavekar**
+
+AI Hackathon Project 🚀
